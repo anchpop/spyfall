@@ -1,0 +1,20 @@
+name = "spyfall"
+main = "worker/index.js"
+compatibility_date = "2024-12-01"
+
+routes = [
+  { pattern = "spy.town", custom_domain = true }
+]
+
+[assets]
+binding = "ASSETS"
+directory = "./dist"
+
+[durable_objects]
+bindings = [
+  { name = "SpyfallServer", class_name = "SpyfallServer" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SpyfallServer"]
